@@ -1,14 +1,7 @@
 <script setup>
 import { computed } from "vue";
 
-const props = defineProps({
-  locale: {
-    type: String,
-    default: "en",
-  },
-});
-
-const emit = defineEmits(["update:locale"]);
+const locale = defineModel("locale", { default: "en" });
 
 const labels = {
   en: {
@@ -19,11 +12,8 @@ const labels = {
   },
 };
 
-const text = computed(() => labels[props.locale] ?? labels.en);
+const text = computed(() => labels[locale.value] ?? labels.en);
 
-const setLocale = (value) => {
-  emit("update:locale", value);
-};
 </script>
 
 <template>
@@ -31,20 +21,15 @@ const setLocale = (value) => {
     <div class="header-inner">
       <div class="language-switch" :aria-label="text.switchLabel">
         <button
+          v-for="language in ['en', 'ru']"
+          :key="language"
           type="button"
           class="language-option"
-          :class="{ active: locale === 'en' }"
-          @click="setLocale('en')"
+          :class="{ active: locale === language }"
+          :aria-pressed="locale === language"
+          @click="locale = language"
         >
-          EN
-        </button>
-        <button
-          type="button"
-          class="language-option"
-          :class="{ active: locale === 'ru' }"
-          @click="setLocale('ru')"
-        >
-          RU
+          {{ language.toUpperCase() }}
         </button>
       </div>
     </div>
@@ -91,19 +76,13 @@ const setLocale = (value) => {
   color: #ffffff;
   background: transparent;
   font-family: "Hammersmith One", "OpenSansBold", sans-serif;
-  font-size: 20px;
+  font-size: 13px;
+  border: 0;
+  cursor: pointer;
   line-height: 1;
   transition: background-color var(--motion-duration) var(--motion-ease),
     color var(--motion-duration) var(--motion-ease),
     transform var(--motion-duration) var(--motion-ease);
-}
-
-
-.language-option {
-  height: 25px;
-  border: 0;
-  cursor: pointer;
-  font-size: 13px;
 }
 
 .language-option:hover,
@@ -113,13 +92,12 @@ const setLocale = (value) => {
   color: #ffffff;
 }
 
-
 .language-option:focus-visible {
   outline: 2px solid #ffffff;
   outline-offset: 3px;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1040px) {
   .site-header {
     top: 10px;
     right: 6px;
@@ -132,11 +110,6 @@ const setLocale = (value) => {
 
   .language-option {
     width: 23px;
-    border-radius: 4px;
-  }
-
-
-  .language-option {
     height: 23px;
     font-size: 12px;
   }

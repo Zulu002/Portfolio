@@ -23,6 +23,24 @@ const props = defineProps({
 const activeStep = ref(0);
 let intervalId;
 
+const designTools = [
+  { name: "Figma", icon: figma },
+  { name: "Photoshop", icon: photoshop },
+  { name: "Illustrator", icon: illustrator },
+  { name: "Aseprite", icon: aseprite },
+];
+
+const developmentTools = [
+  { name: "HTML", icon: html },
+  { name: "CSS", icon: css },
+  { name: "JavaScript", icon: js },
+  { name: "Vue", icon: vue },
+  { name: "Unity", icon: unity },
+  { name: "Godot", icon: godot },
+  { name: "Python", icon: python },
+  { name: "Git", icon: git },
+];
+
 const toolGroups = {
   en: {
     groups: [
@@ -30,31 +48,16 @@ const toolGroups = {
         title: "design",
         description:
           "I work with interfaces, visual systems, logos, icons, and game-ready assets.",
-        tools: [
-          { name: "Figma", icon: figma },
-          { name: "Photoshop", icon: photoshop },
-          { name: "Illustrator", icon: illustrator },
-          { name: "Aseprite", icon: aseprite },
-        ],
+        tools: designTools,
       },
       {
         title: "development",
         description:
           "I build responsive pages, add interaction, prototype ideas, and keep projects organized in Git.",
-        tools: [
-          { name: "HTML", icon: html },
-          { name: "CSS", icon: css },
-          { name: "JavaScript", icon: js },
-          { name: "Vue", icon: vue },
-          { name: "Unity", icon: unity },
-          { name: "Godot", icon: godot },
-          { name: "Python", icon: python },
-          { name: "Git", icon: git },
-        ],
+        tools: developmentTools,
       },
       {
         title: "workflow",
-        grid: true,
         description:
           "I use planning, references, and AI tools to move faster from rough ideas to polished results.",
         tools: [
@@ -72,31 +75,16 @@ const toolGroups = {
         title: "дизайн",
         description:
           "Работаю с интерфейсами, визуальными системами, логотипами, иконками и ассетами для игр.",
-        tools: [
-          { name: "Figma", icon: figma },
-          { name: "Photoshop", icon: photoshop },
-          { name: "Illustrator", icon: illustrator },
-          { name: "Aseprite", icon: aseprite },
-        ],
+        tools: designTools,
       },
       {
         title: "разработка",
         description:
           "Верстаю адаптивные страницы, добавляю интерактив, прототипирую идеи и работаю с Git.",
-        tools: [
-          { name: "HTML", icon: html },
-          { name: "CSS", icon: css },
-          { name: "JavaScript", icon: js },
-          { name: "Vue", icon: vue },
-          { name: "Unity", icon: unity },
-          { name: "Godot", icon: godot },
-          { name: "Python", icon: python },
-          { name: "Git", icon: git },
-        ],
+        tools: developmentTools,
       },
       {
         title: "процесс",
-        grid: true,
         description:
           "Использую планирование, референсы и AI-инструменты, чтобы быстрее доводить идеи до результата.",
         tools: [
@@ -127,7 +115,7 @@ onBeforeUnmount(() => {
 <template>
   <section class="stack-section">
     <div class="stack-grid">
-      <section v-for="group in text.groups" :key="group.title" class="stack-group" :class="{ 'stack-group-grid': group.grid }">
+      <section v-for="group in text.groups" :key="group.title" class="stack-group">
         <h3 class="group-title">{{ group.title }}</h3>
 
         <div class="tool-roller" aria-hidden="true">
@@ -164,7 +152,6 @@ onBeforeUnmount(() => {
 
 .stack-grid {
   width: 100%;
-  max-width: var(--content-width);
   margin: 0 auto;
 }
 
@@ -181,14 +168,6 @@ onBeforeUnmount(() => {
   border-radius: 5px;
   background: #000000;
   box-sizing: border-box;
-}
-
-.stack-group-grid {
-  background-image:
-    linear-gradient(to right, rgba(var(--accent-rgb), 0.24) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(var(--accent-rgb), 0.24) 1px, transparent 1px);
-  background-size: 64px 64px;
-  background-position: center;
 }
 
 .group-title {
@@ -269,4 +248,5 @@ onBeforeUnmount(() => {
     padding: 24px 22px;
   }
 }
+@media (min-width: 1041px) { .stack-group { min-height: 234px; } }
 </style>

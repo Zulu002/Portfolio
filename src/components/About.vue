@@ -1,4 +1,5 @@
 <script setup>
+import Contacts from "./Contacts.vue";
 import { computed } from "vue";
 
 const props = defineProps({
@@ -7,8 +8,6 @@ const props = defineProps({
     default: "en",
   },
 });
-
-const emit = defineEmits(["navigate"]);
 
 const content = {
   en: {
@@ -24,25 +23,20 @@ const content = {
 };
 
 const text = computed(() => content[props.locale] ?? content.en);
-const contactLabel = computed(() => (props.locale === "ru" ? "Написать мне" : "Contact me"));
-
-const goToContacts = () => {
-  emit("navigate", "#contacts", { highlightContacts: true });
-};
-
 </script>
 
 <template>
   <section class="about" id="about">
-    <div class="about-panel">
+    <div class="about-row">
+      <div class="about-panel">
       <div class="about-copy">
         <h1 class="about-title">
           {{ text.name }}<br />{{ text.surname }}<span class="about-alias">{{ text.alias }}</span>
         </h1>
-        <button type="button" class="about-contact" @click="goToContacts">
-          {{ contactLabel }}
-        </button>
+        <Contacts :locale="locale" />
       </div>
+      </div>
+      <img class="about-logo" src="../assets/storage/ZulG.png" alt="" />
     </div>
   </section>
 </template>
@@ -54,16 +48,21 @@ const goToContacts = () => {
   box-sizing: border-box;
 }
 
-.about-panel {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
+.about-row {
+  display: grid;
+  width: 100%;
+  min-width: 0;
   container-type: inline-size;
+  grid-template-columns: minmax(0, 1fr) min(34%, 238px);
+  gap: 12px;
+  margin: 0 auto;
+}
+
+.about-panel {
+  overflow: hidden;
   display: flex;
   align-items: center;
   width: 100%;
-  max-width: var(--content-width);
-  min-height: 238px;
   margin: 0 auto;
   padding: 24px 31px;
   background: #000000;
@@ -71,17 +70,16 @@ const goToContacts = () => {
   box-sizing: border-box;
 }
 
-.about-panel::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-image:
-    linear-gradient(to right, rgba(var(--accent-rgb), 0.24) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(var(--accent-rgb), 0.24) 1px, transparent 1px);
-  background-size: 64px 64px;
-  background-position: center;
+.about-logo {
+  display: block;
+  align-self: stretch;
+  height: 100%;
+  min-height: 0;
+  width: 100%;
+  object-fit: contain;
+  aspect-ratio: 1;
+  border-radius: 5px;
+  background: white;
 }
 
 .about-copy {
@@ -90,7 +88,6 @@ const goToContacts = () => {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  min-height: 190px;
 }
 
 .about-title {
@@ -112,40 +109,20 @@ const goToContacts = () => {
   vertical-align: baseline;
 }
 
-.about-contact {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  align-self: flex-start;
-  min-height: 36px;
-  margin-top: 18px;
-  padding: 0 12px;
-  border: 0;
-  border-radius: 5px;
-  background: var(--accent);
-  color: #060606;
-  cursor: pointer;
-  font-family: "Hammersmith One", "OpenSansBold", sans-serif;
-  font-size: 15px;
-  line-height: 1;
-  text-decoration: underline;
-  text-decoration-color: transparent;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
-  transition: background-color var(--motion-duration) var(--motion-ease),
-    text-decoration-color var(--motion-duration) var(--motion-ease),
-    transform var(--motion-duration) var(--motion-ease);
-}
+@media (max-width: 620px) {
+  .about-row {
+    grid-template-columns: minmax(0, 1fr) 160px;
+  }
 
-.about-contact:hover,
-.about-contact:focus-visible {
-  text-decoration-color: currentColor;
-  transform: translateY(-1px);
-}
+  .about-panel {
+    padding: 12px;
+    container-type: inline-size;
+  }
 
-.about-contact:focus-visible {
-  outline: 2px solid #ffffff;
-  outline-offset: 3px;
+  .about-title {
+    font-size: min(32px, 14cqw);
+  }
+
 }
 
 @media (max-width: 520px) {
@@ -153,9 +130,9 @@ const goToContacts = () => {
     padding: 12px 16px 8px;
   }
 
-  .about-panel {
-    min-height: 0;
-    padding: 22px;
+  .about-row {
+    grid-template-columns: minmax(0, 1fr) 30%;
+    gap: 8px;
   }
 
   .about-alias {
@@ -163,9 +140,8 @@ const goToContacts = () => {
     margin: 8px 0 0;
   }
 
-  .about-contact {
-    padding: 0 12px;
-    font-size: 15px;
+  .about-panel {
+    padding-block: 6px;
   }
 
 }

@@ -11,29 +11,24 @@
 }
 
 :root {
-  --content-width: 1200px;
   --motion-duration: 0.45s;
   --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --accent: #d1ffc4;
-  --accent-muted: #738d68;
   --accent-rgb: 209, 255, 196;
 }
 
 :root[data-accent="sky"] {
   --accent: #9cecff;
-  --accent-muted: #4f8490;
   --accent-rgb: 156, 236, 255;
 }
 
 :root[data-accent="orange"] {
   --accent: #ff9f43;
-  --accent-muted: #94602b;
   --accent-rgb: 255, 159, 67;
 }
 
 :root[data-accent="violet"] {
   --accent: #c7a6ff;
-  --accent-muted: #6f5a96;
   --accent-rgb: 199, 166, 255;
 }
 
@@ -47,12 +42,7 @@ body {
   min-height: 100vh;
   color: rgba(255,255,255,0.92);
   overflow-x: hidden;
-  background-color: #d4d4d4;
-  background-image:
-    linear-gradient(to right, rgba(100, 100, 100, 0.28) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(100, 100, 100, 0.28) 1px, transparent 1px);
-  background-size: 64px 64px;
-  background-position: center top;
+  background-color: #e4e4e4;
 }
 
 ::selection {

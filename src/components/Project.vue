@@ -11,36 +11,45 @@ const props = defineProps({
   },
 });
 
+const invoice = {
+  title: "Invoice Calculator",
+  link: "https://zulu002.github.io/invoice/",
+  preview: invoicePreview,
+};
+const jam = {
+  title: "Glorious Knight Jam",
+  link: "https://zulu002.github.io/GloriousKnightJam/index.html",
+  preview: jamPreview,
+};
+const tetra = {
+  title: "TETRA",
+  link: "https://ignidra.itch.io/tetra",
+  preview: tetraPreview,
+};
+
 const content = {
   en: {
     title: "projects",
     open: "Open",
     tagsLabel: "Project tags",
-    openLabel: "Open",
     projects: [
       {
-        title: "Invoice Calculator",
+        ...invoice,
         description:
           "A small web app that simplifies calculations for physical invoices and everyday paperwork.",
         tags: ["UX logic", "fast calculations", "minimal UI"],
-        link: "https://zulu002.github.io/invoice/",
-        preview: invoicePreview,
       },
       {
-        title: "Glorious Knight Jam",
+        ...jam,
         description:
           "A multi-page game jam website focused on clear navigation, event structure, and engagement.",
         tags: ["UX design", "HTML CSS JS", "responsive layout"],
-        link: "https://zulu002.github.io/GloriousKnightJam/index.html",
-        preview: jamPreview,
       },
       {
-        title: "TETRA",
+        ...tetra,
         description:
           "A fast-paced retro puzzle game where pieces continuously fall from above. Grab, rotate, and place them before they cross the dashed deadline.",
         tags: ["retro puzzle", "Godot", "arcade"],
-        link: "https://ignidra.itch.io/tetra",
-        preview: tetraPreview,
       },
     ],
   },
@@ -48,31 +57,24 @@ const content = {
     title: "проекты",
     open: "Открыть",
     tagsLabel: "Теги проекта",
-    openLabel: "Открыть",
     projects: [
       {
-        title: "Invoice Calculator",
+        ...invoice,
         description:
           "Небольшое веб-приложение для быстрых расчетов и работы с физическими накладными.",
         tags: ["UX-логика", "быстрые расчеты", "минимальный UI"],
-        link: "https://zulu002.github.io/invoice/",
-        preview: invoicePreview,
       },
       {
-        title: "Glorious Knight Jam",
+        ...jam,
         description:
           "Многостраничный сайт для геймджема с понятной навигацией, структурой события и вовлечением.",
         tags: ["UX-дизайн", "HTML CSS JS", "адаптив"],
-        link: "https://zulu002.github.io/GloriousKnightJam/index.html",
-        preview: jamPreview,
       },
       {
-        title: "TETRA",
+        ...tetra,
         description:
           "Динамичная ретро-головоломка, в которой фигуры непрерывно падают сверху. Хватайте, вращайте и размещайте их до пересечения пунктирной границы.",
         tags: ["ретро-головоломка", "Godot", "аркада"],
-        link: "https://ignidra.itch.io/tetra",
-        preview: tetraPreview,
       },
     ],
   },
@@ -85,13 +87,23 @@ const slides = computed(() => {
   return [projects[projects.length - 1], ...projects, projects[0]];
 });
 const position = ref(1);
-const activeIndex = computed(() => (position.value - 1 + text.value.projects.length) % text.value.projects.length);
+function projectIndex(position) {
+  const count = text.value.projects.length;
+  return (position - 1 + count) % count;
+}
+const activeIndex = computed(() => projectIndex(position.value));
 const animate = ref(true);
 let moving = false;
 let timer;
 let transitionTimer;
 let frame;
 let touchStart;
+function beginSwipe(event) {
+  touchStart = event.touches[0];
+}
+function cancelSwipe() {
+  touchStart = null;
+}
 const labels = computed(() => props.locale === "ru"
   ? { previous: "Предыдущий проект", next: "Следующий проект" }
   : { previous: "Previous project", next: "Next project" });
@@ -115,7 +127,7 @@ const finishTransition = () => {
 };
 const stopTimer = () => window.clearInterval(timer);
 const startTimer = () => {
-  window.clearInterval(timer);
+  stopTimer();
   timer = window.setInterval(() => {
     if (!document.hidden) move(1);
   }, 10000);
@@ -130,14 +142,14 @@ const move = (direction) => {
 };
 const onTouchEnd = (event) => {
   if (!touchStart) return;
-  const dx = event.changedTouches[0].clientX - touchStart.x;
-  const dy = event.changedTouches[0].clientY - touchStart.y;
+  const dx = event.changedTouches[0].clientX - touchStart.clientX;
+  const dy = event.changedTouches[0].clientY - touchStart.clientY;
   if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) move(dx < 0 ? 1 : -1);
   touchStart = null;
 };
 onMounted(startTimer);
 onBeforeUnmount(() => {
-  window.clearInterval(timer);
+  stopTimer();
   window.clearTimeout(transitionTimer);
   window.cancelAnimationFrame(frame);
 });
@@ -150,9 +162,9 @@ onBeforeUnmount(() => {
       @keydown.right.prevent="move(1)"
     >
     <div class="project-viewport"
-      @touchstart.passive="touchStart = { x: $event.touches[0].clientX, y: $event.touches[0].clientY }"
+      @touchstart.passive="beginSwipe"
       @touchend.passive="onTouchEnd"
-      @touchcancel="touchStart = null"
+      @touchcancel="cancelSwipe"
       @focusin="stopTimer"
       @focusout="startTimer"
     >
@@ -167,7 +179,7 @@ onBeforeUnmount(() => {
         :aria-hidden="index !== activeIndex + 1"
       >
         <div class="project-copy">
-          <span class="project-number">{{ String((index - 1 + text.projects.length) % text.projects.length + 1).padStart(2, "0") }}</span>
+          <span class="project-number">{{ String(projectIndex(index) + 1).padStart(2, "0") }}</span>
           <h3 class="project-title">{{ project.title }}</h3>
           <p class="project-description">{{ project.description }}</p>
 
@@ -191,12 +203,11 @@ onBeforeUnmount(() => {
             class="preview-link"
             target="_blank"
             rel="noopener noreferrer"
-            :aria-label="`${text.openLabel} ${project.title}`"
+            :aria-label="`${text.open} ${project.title}`"
           >
             <img
               :src="project.preview"
               :alt="project.title"
-              :class="{ 'preview-image-contain': project.fit === 'contain' }"
               width="1200"
               height="675"
               loading="lazy"
@@ -224,7 +235,6 @@ onBeforeUnmount(() => {
   position: relative;
   min-width: 0;
   width: 100%;
-  max-width: var(--content-width);
   margin: 0 auto;
   font-family: "Hammersmith One", "OpenSansBold", sans-serif;
 }
@@ -269,7 +279,6 @@ onBeforeUnmount(() => {
   box-sizing: border-box;
 }
 
-
 .project-copy {
   min-width: 0;
 }
@@ -300,10 +309,6 @@ onBeforeUnmount(() => {
   height: 100%;
   object-fit: cover;
   transition: transform var(--motion-duration) var(--motion-ease);
-}
-
-.preview-link img.preview-image-contain {
-  object-fit: contain;
 }
 
 .preview-link:hover img,
@@ -402,4 +407,5 @@ onBeforeUnmount(() => {
     margin-bottom: 14px;
   }
 }
+@media (min-width: 1041px) { .project-item { min-height: 416px; } }
 </style>

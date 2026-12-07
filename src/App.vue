@@ -1,13 +1,10 @@
 <script setup>
-import { nextTick, onBeforeUnmount, onMounted, ref } from "vue";
-import Lenis from "lenis";
+import { onMounted, onBeforeUnmount, ref } from "vue";
 import Header from "./components/Header.vue";
 import About from "./components/About.vue";
 import Project from "./components/Project.vue";
 import Graphics from "./components/Graphics.vue";
-import Contacts from "./components/Contacts.vue";
 import Stack from "./components/Stack.vue";
-import Journey from "./components/Journey.vue";
 
 const getBrowserLocale = () => {
   const browserLanguages = navigator.languages?.length
@@ -22,111 +19,74 @@ const getBrowserLocale = () => {
 };
 
 const locale = ref(getBrowserLocale());
-const contactPulseKey = ref(0);
-
-let lenis;
-let contactPulseTimer;
-const scrollToSection = (href, options = {}) => {
-  const target = document.querySelector(href);
-
-  if (!target) {
-    return;
-  }
-
-  const targetHeight = target.getBoundingClientRect().height;
-  const centerOffset = Math.max((window.innerHeight - targetHeight) / 2, 16);
-
-  lenis?.scrollTo(target, { offset: -centerOffset });
-
-  if (options.highlightContacts) {
-    window.clearTimeout(contactPulseTimer);
-    contactPulseTimer = window.setTimeout(() => {
-      contactPulseKey.value += 1;
-    }, 650);
-  }
-};
-
-onMounted(async () => {
-  await nextTick();
-
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  lenis = new Lenis({
-    autoRaf: true,
-    duration: reduceMotion ? 0 : 1.2,
-    smoothWheel: !reduceMotion,
-    wheelMultiplier: 0.85,
-  });
-
+const card = ref(null);
+const width = 1680;
+const height = 944;
+function fit() {
+  card.value.style.zoom = window.innerWidth > 1040
+    ? Math.min((document.documentElement.clientWidth - 100) / width,
+               (window.innerHeight - 4) / height)
+    : "";
+}
+onMounted(() => {
+  window.addEventListener("resize", fit);
+  fit();
 });
-
-onBeforeUnmount(() => {
-  window.clearTimeout(contactPulseTimer);
-  lenis?.destroy();
-});
+onBeforeUnmount(() => window.removeEventListener("resize", fit));
 </script>
 
 <template>
   <Header v-model:locale="locale" />
 
-  <main class="container">
-    <About :locale="locale" class="section0" @navigate="scrollToSection" />
-    <Journey :locale="locale" id="journey" class="section" />
+  <main ref="card" class="container">
+    <About :locale="locale" class="section" />
     <Stack :locale="locale" id="stack" class="section" />
-    <Graphics :locale="locale" id="graphics" class="section" />
     <Project :locale="locale" id="projects" class="section" />
-    <Contacts
-      :locale="locale"
-      :pulse-key="contactPulseKey"
-      id="contacts"
-      class="section"
-    />
+    <Graphics :locale="locale" id="graphics" class="section" />
+
   </main>
 
 </template>
 
 <style scoped>
+@media (min-width: 1041px) {
+  :global(#app) {
+    display: grid;
+    min-height: 100dvh;
+    padding-inline: 48px;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+  }
+  #graphics { align-self: stretch; position: relative; }
+}
 .container {
-  display: flex;
-  flex-direction: column;
+  margin: auto;
+  padding: 12px;
+  width: v-bind("width + 'px'");
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) 368px;
   gap: 16px;
-  min-height: 100%;
-  padding-top: 0;
-  padding-bottom: 48px;
-  box-sizing: border-box;
+  align-items: start;
 }
-
-.section0 {
-  display: flex;
-  justify-content: flex-end;
-  align-items: end;
-  width: 100%;
-  padding: 10px 10px 0;
-  box-sizing: border-box;
-}
-
 .section {
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  width: 100%;
-  padding: 0;
+  grid-column: 1;
+  min-width: 0;
   box-sizing: border-box;
+  padding: 0;
 }
-
-@media (max-width: 768px) {
+#graphics {
+  grid-column: 2;
+  grid-row: 1 / 4;
+}
+@media (max-width: 1040px) {
   .container {
-    padding-bottom: 32px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 12px;
   }
-
-  .section {
-    padding-right: 16px;
-    padding-left: 16px;
-  }
-
-  .section0 {
-    padding: 10px 16px 0;
-  }
-
+  #about { padding-right: 40px; }
 }
 </style>
