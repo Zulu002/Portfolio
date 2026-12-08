@@ -5,6 +5,8 @@ import logo2 from "../assets/storage/logo2.svg";
 import logo3 from "../assets/storage/logo3.svg";
 import logo5 from "../assets/storage/logo5.svg";
 import logo6 from "../assets/storage/logo6.svg";
+import head from "../assets/storage/head.svg";
+import logo7 from "../assets/storage/logo7.svg";
 import logo9 from "../assets/storage/logo9.svg";
 import logo10 from "../assets/storage/logo10.svg";
 import logo11 from "../assets/storage/logo11.svg";
@@ -12,7 +14,7 @@ import logo12 from "../assets/storage/logo12.svg";
 import logo13 from "../assets/storage/logo13.svg";
 
 const props = defineProps({ locale: String });
-const logos = [logo3, logo12, logo2, logo5, logo6, logo1, logo9, logo10, logo11, logo13];
+const logos = [logo3, logo12, logo2, logo5, logo6, logo1, logo9, logo10, logo11, logo13, logo7, head];
 const content = {
   en: {
     title: "illustrations",
@@ -71,22 +73,26 @@ const text = computed(() => content[props.locale] ?? content.en);
   .showcase-wrapper { position: absolute; inset: 0; }
   .gallery {
     height: 100%;
-    grid-template-rows: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    border-radius: 5px;
   }
-  .tile {
+  .gallery .tile {
     height: 100%;
     min-height: 0;
     aspect-ratio: auto;
+    transform-origin: center top;
   }
-  .tile:nth-last-child(2) { transform-origin: left bottom; }
-  .tile:last-child { transform-origin: right bottom; }
+  .gallery .tile:nth-child(4n) { transform-origin: right top; }
+  .gallery .tile:nth-last-child(-n+4) { transform-origin: center bottom; }
+  .gallery .tile:last-child { transform-origin: right bottom; }
 }
 
 @media (min-width: 641px) and (max-width: 1040px) {
-  .gallery { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .gallery .tile { transform-origin: center; }
-  .gallery .tile:nth-child(5n+1) { transform-origin: left center; }
-  .gallery .tile:nth-child(5n) { transform-origin: right center; }
+  .gallery .tile:nth-child(4n+1) { transform-origin: left center; }
+  .gallery .tile:nth-child(4n) { transform-origin: right center; }
 }
 
 .tile:is(:hover, :focus-visible, :active) {

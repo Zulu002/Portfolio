@@ -1,5 +1,6 @@
 <script setup>
 import { onMounted, onBeforeUnmount, ref } from "vue";
+import Bio from "./components/Bio.vue";
 import Header from "./components/Header.vue";
 import About from "./components/About.vue";
 import Project from "./components/Project.vue";
@@ -20,8 +21,8 @@ const getBrowserLocale = () => {
 
 const locale = ref(getBrowserLocale());
 const card = ref(null);
-const width = 1680;
-const height = 944;
+const width = 1900;
+const height = 928;
 function fit() {
   card.value.style.zoom = window.innerWidth > 1040
     ? Math.min((document.documentElement.clientWidth - 100) / width,
@@ -41,9 +42,10 @@ onBeforeUnmount(() => window.removeEventListener("resize", fit));
   <main ref="card" class="container">
     <About :locale="locale" class="section" />
     <Stack :locale="locale" id="stack" class="section" />
-    <Project :locale="locale" id="projects" class="section" />
     <Graphics :locale="locale" id="graphics" class="section" />
 
+    <Bio :locale="locale" class="section" />
+    <Project :locale="locale" id="projects" class="section" />
   </main>
 
 </template>
@@ -65,19 +67,24 @@ onBeforeUnmount(() => window.removeEventListener("resize", fit));
   width: v-bind("width + 'px'");
   box-sizing: border-box;
   display: grid;
-  grid-template-columns: minmax(0, 2fr) 368px;
+  grid-template-columns: 660px minmax(0, 1fr) 660px;
   gap: 16px;
   align-items: start;
 }
 .section {
-  grid-column: 1;
+  grid-column: 1 / 3;
   min-width: 0;
   box-sizing: border-box;
   padding: 0;
 }
 #graphics {
-  grid-column: 2;
-  grid-row: 1 / 4;
+  grid-column: 3;
+  grid-row: 1 / 3;
+  z-index: 1;
+}
+.bio { grid-column: 1; align-self: stretch; }
+#projects {
+  grid-column: 2 / 4;
 }
 @media (max-width: 1040px) {
   .container {

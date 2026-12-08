@@ -28,6 +28,7 @@ const text = computed(() => content[props.locale] ?? content.en);
 <template>
   <section class="about" id="about">
     <div class="about-row">
+      <img class="about-logo" src="../assets/storage/ZulG.png" alt="" />
       <div class="about-panel">
       <div class="about-copy">
         <h1 class="about-title">
@@ -36,7 +37,6 @@ const text = computed(() => content[props.locale] ?? content.en);
         <Contacts :locale="locale" />
       </div>
       </div>
-      <img class="about-logo" src="../assets/storage/ZulG.png" alt="" />
     </div>
   </section>
 </template>
@@ -53,7 +53,7 @@ const text = computed(() => content[props.locale] ?? content.en);
   width: 100%;
   min-width: 0;
   container-type: inline-size;
-  grid-template-columns: minmax(0, 1fr) min(34%, 238px);
+  grid-template-columns: min(34%, 238px) minmax(0, 1fr);
   gap: 12px;
   margin: 0 auto;
 }
@@ -111,7 +111,7 @@ const text = computed(() => content[props.locale] ?? content.en);
 
 @media (max-width: 620px) {
   .about-row {
-    grid-template-columns: minmax(0, 1fr) 160px;
+    grid-template-columns: 160px minmax(0, 1fr);
   }
 
   .about-panel {
@@ -131,7 +131,7 @@ const text = computed(() => content[props.locale] ?? content.en);
   }
 
   .about-row {
-    grid-template-columns: minmax(0, 1fr) 30%;
+    grid-template-columns: 30% minmax(0, 1fr);
     gap: 8px;
   }
 

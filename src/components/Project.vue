@@ -407,5 +407,5 @@ onBeforeUnmount(() => {
     margin-bottom: 14px;
   }
 }
-@media (min-width: 1041px) { .project-item { min-height: 416px; } }
+@media (min-width: 1041px) { .project-item { min-height: 384px; } }
 </style>
