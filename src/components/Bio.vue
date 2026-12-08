@@ -4,6 +4,14 @@ defineProps({ locale: String });
 
 <template>
   <section class="bio">
+    <div class="snow" aria-hidden="true">
+      <span v-for="n in 28" :key="n" :style="{
+        left: (n * 37 % 99) + '%',
+        fontSize: (10 + n * 7 % 11) + 'px',
+        animationDuration: (9 + n * 5 % 12) + 's',
+        animationDelay: -(n * 3.71) + 's'
+      }">+</span>
+    </div>
     <h2>{{ locale === "ru" ? "Обо мне" : "About me" }}</h2>
     <template v-if="locale === 'ru'">
       <p>С детства увлекаюсь компьютерами и играми. Позже заинтересовался дизайном и начал делать свои первые проекты.</p>
@@ -18,6 +26,8 @@ defineProps({ locale: String });
 
 <style scoped>
 section.bio {
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -33,5 +43,28 @@ h2 { color: #ffffff; font: 36px/1.1 OpenSansBold, sans-serif; }
 @media (max-width: 760px) {
   section.bio { font-size: 17px; }
   h2 { font-size: 28px; }
+}
+.snow {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: -1;
+}
+.snow span {
+  position: absolute;
+  color: var(--accent);
+  opacity: .24;
+  line-height: 1;
+  animation: snowfall linear infinite;
+}
+@keyframes snowfall {
+  from { top: -24px; transform: translateX(-6px); }
+  50% { transform: translateX(8px); }
+  to { top: 100%; transform: translateX(-6px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .snow { display: none; }
 }
 </style>
