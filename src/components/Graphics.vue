@@ -14,7 +14,7 @@ import logo12 from "../assets/storage/logo12.svg";
 import logo13 from "../assets/storage/logo13.svg";
 
 const props = defineProps({ locale: String });
-const logos = [logo3, logo12, logo2, logo5, logo6, logo1, logo9, logo10, logo11, logo13, logo7, head];
+const logos = [logo9, logo3, logo11, logo5, logo6, logo1, logo12, logo10, logo13, logo7, head, logo2];
 const content = {
   en: {
     title: "illustrations",
@@ -58,6 +58,7 @@ const text = computed(() => content[props.locale] ?? content.en);
   aspect-ratio: 1;
   object-fit: cover;
   background: #eae9e9;
+  border-radius: 5px;
   cursor: zoom-in;
   transition: transform 220ms var(--motion-ease);
 }
@@ -93,6 +94,19 @@ const text = computed(() => content[props.locale] ?? content.en);
   .gallery .tile { transform-origin: center; }
   .gallery .tile:nth-child(4n+1) { transform-origin: left center; }
   .gallery .tile:nth-child(4n) { transform-origin: right center; }
+}
+
+@media (max-width: 640px) {
+  .gallery { gap: 2px; }
+  .tile { object-fit: contain; }
+  .tile:nth-child(3) { grid-area: 2 / 2; }
+  .tile:nth-child(4) { grid-area: 2 / 1; }
+  .tile:nth-child(5) { grid-area: 3 / 2; }
+  .tile:nth-child(6) { grid-area: 3 / 1; }
+  .tile:nth-child(11) { grid-area: 6 / 2; }
+  .tile:nth-child(12) { grid-area: 6 / 1; }
+  .gallery .tile { transform-origin: center; }
+  .gallery .tile:is(:hover, :focus-visible, :active) { transform: none; }
 }
 
 .tile:is(:hover, :focus-visible, :active) {

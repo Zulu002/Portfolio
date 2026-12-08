@@ -32,7 +32,7 @@ const text = computed(() => content[props.locale] ?? content.en);
       <div class="about-panel">
       <div class="about-copy">
         <h1 class="about-title">
-          {{ text.name }}<br />{{ text.surname }}<span class="about-alias">{{ text.alias }}</span>
+          <span class="full-name">{{ text.name }} {{ text.surname }}</span><span class="about-alias">{{ text.alias }}</span>
         </h1>
         <Contacts :locale="locale" />
       </div>
@@ -59,9 +59,10 @@ const text = computed(() => content[props.locale] ?? content.en);
 }
 
 .about-panel {
+  container-type: inline-size;
   overflow: hidden;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   width: 100%;
   margin: 0 auto;
   padding: 24px 31px;
@@ -90,10 +91,12 @@ const text = computed(() => content[props.locale] ?? content.en);
   justify-content: center;
 }
 
+.full-name { white-space: nowrap; }
+
 .about-title {
   margin: 0;
   font-family: "Hammersmith One", "OpenSansBold", sans-serif;
-  font-size: clamp(32px, 5cqw, 58px);
+  font-size: min(7.7cqw, 72px);
   font-weight: 400;
   line-height: 0.88;
   letter-spacing: 0;
@@ -111,38 +114,21 @@ const text = computed(() => content[props.locale] ?? content.en);
 
 @media (max-width: 620px) {
   .about-row {
-    grid-template-columns: 160px minmax(0, 1fr);
+    grid-template-columns: 24% minmax(0, 1fr);
+    gap: 14px 10px;
+    align-items: center;
+    background: #000;
+    border-radius: 5px;
+    padding: 14px;
+    box-sizing: border-box;
   }
-
-  .about-panel {
-    padding: 12px;
-    container-type: inline-size;
-  }
-
+  .about-panel, .about-copy { display: contents; }
+  .about-logo { height: auto; align-self: center; background: #000; }
   .about-title {
-    font-size: min(32px, 14cqw);
+    padding-right: 32px;
+    font-size: min(34px, calc(6.9cqw - 4px));
+    line-height: 1;
   }
-
-}
-
-@media (max-width: 520px) {
-  .about {
-    padding: 12px 16px 8px;
-  }
-
-  .about-row {
-    grid-template-columns: 30% minmax(0, 1fr);
-    gap: 8px;
-  }
-
-  .about-alias {
-    display: block;
-    margin: 8px 0 0;
-  }
-
-  .about-panel {
-    padding-block: 6px;
-  }
-
+  .about-alias { display: block; margin: 5px 0 0; font-size: 0.75em; }
 }
 </style>

@@ -96,4 +96,7 @@ onBeforeUnmount(() => window.removeEventListener("resize", fit));
   }
   #about { padding-right: 40px; }
 }
+@media (max-width: 620px) {
+  #about { padding-right: 0; }
+}
 </style>

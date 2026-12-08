@@ -25,11 +25,11 @@ section.bio {
   padding: clamp(24px, 3vw, 40px);
   border-radius: 5px;
   background: #000;
-  color: #fff;
-  font: 20px/1.4 OpenSansRegular, sans-serif;
+  color: rgba(255, 255, 255, 0.82);
+  font: 20px/1.4 OpenSansBold, sans-serif;
 }
 h2, p { margin: 0; }
-h2 { font: 36px/1.1 OpenSansBold, sans-serif; }
+h2 { color: #ffffff; font: 36px/1.1 OpenSansBold, sans-serif; }
 @media (max-width: 760px) {
   section.bio { font-size: 17px; }
   h2 { font-size: 28px; }

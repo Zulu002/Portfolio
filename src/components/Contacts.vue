@@ -53,7 +53,14 @@ const links = [
 }
 
 @media (max-width: 620px) {
-  .contact-link { font-size: 12px; padding: 0 6px; }
-  .contact-links { gap: 4px; }
+
+  .contact-links {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+    margin: 0;
+  }
+  .contact-link { padding: 0 2px; font-size: clamp(11px, 3.2vw, 14px); min-height: 40px; }
 }
 </style>
